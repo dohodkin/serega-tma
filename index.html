@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Курьер Серёга · Пять литров (6-я серия — Финал)</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script defer src="./app.js?v=4"></script>
+</head>
+<body>
+  <main class="player-shell" id="playerShell">
+    <header class="topbar">
+      <div class="brand-badge">
+        <span class="dot-live"></span>
+        <span id="stageBadgeText">Пять литров · Серия 6</span>
+      </div>
+      <button type="button" class="sound-btn" id="muteBtn" aria-label="Переключить звук">
+        <svg id="iconSoundOn" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <svg id="iconSoundOff" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/></svg>
+      </button>
+    </header>
+
+    <div class="video-stage" id="videoStage">
+      <video id="videoA" class="scene-video is-active" playsinline webkit-playsinline preload="auto" poster="./media/poster_ep6.jpg"></video>
+      <video id="videoB" class="scene-video" playsinline webkit-playsinline preload="auto" poster="./media/poster_ep6.jpg"></video>
+      <div class="vignette"></div>
+
+      <div class="video-loader" id="videoLoader" hidden>
+        <span class="spinner-ring"></span>
+        <span>Запускаем сцену…</span>
+      </div>
+
+      <div class="playback-bar" id="playbackBar" hidden>
+        <button type="button" class="skip-btn" id="skipBtn" hidden>
+          <span>К выбору</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5l6 5-6 5V5zm7 0l6 5-6 5V5z"/></svg>
+        </button>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЭКРАН 0: Постер старта 6-й серии (сразу после финала 5-й серии) -->
+    <section class="overlay start-screen" id="startScreen">
+      <div class="start-bg" style="background-image: url('./media/poster_ep6.jpg')"></div>
+      <div class="start-box">
+        <h1>Пять литров · Серия 6</h1>
+        <p>Прямое продолжение после 5-й серии. Марина вызвала к бате санитаров из пансионата — выбирай ход Серёги.</p>
+        <button type="button" class="btn-amber" id="playStartBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span id="playStartBtnLabel">Смотреть продолжение</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- РАЗВИЛКА 1: Бесплатный выбор обеих веток после клиффхэнгера 5-й серии -->
+    <section class="overlay choice-screen" id="choice1Screen" hidden>
+      <div class="choice-panel">
+        <div class="timer-wrap">
+          <div class="timer-track"><div class="timer-bar" id="timer1Bar"></div></div>
+          <span class="timer-label" id="timer1Text">10 с</span>
+        </div>
+        <h2>За батей едут санитары. Куда рванёт Серёга?</h2>
+        <div class="visual-cards">
+          <button type="button" class="visual-choice is-vip" id="chooseBranchABtn">
+            <img src="./media/thumb_ural.jpg" alt="Рвануть на Урале">
+            <div class="visual-body">
+              <div class="visual-text">
+                <strong>Рвануть к деду на «Урале»</strong>
+                <span>Срезать дворами с Максом наперерез фургону</span>
+              </div>
+              <span class="free-pill is-accent">Бесплатно</span>
+            </div>
+          </button>
+
+          <button type="button" class="visual-choice" id="chooseBranchBBtn">
+            <img src="./media/thumb_police.jpg" alt="Вызвать участкового">
+            <div class="visual-body">
+              <div class="visual-text">
+                <strong>Вызвать к деду участкового</strong>
+                <span>Перехватить санитаров на лестнице у квартиры</span>
+              </div>
+              <span class="free-pill">Бесплатно</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- РАЗВИЛКА 2: Кульминация с доверенностью Марины — Полный VIP-финал vs Бесплатная концовка -->
+    <section class="overlay choice-screen" id="choice2Screen" hidden>
+      <div class="choice-panel">
+        <h2>Марина трясёт доверенностью. Чем закроем сезон?</h2>
+        <div class="visual-cards">
+          <button type="button" class="visual-choice is-vip" id="chooseVipFinaleBtn">
+            <img src="./media/thumb_vip_andrey.jpg" alt="Возвращение сына Андрея">
+            <div class="visual-body">
+              <div class="visual-text">
+                <strong>Вскрыть подделку и встретить сына Андрея</strong>
+                <span>Полный финал · 3 сцены: разоблачение Марины и встреча отца с сыном</span>
+              </div>
+              <span class="star-pill" id="vipPriceBadge">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.35 4.76 5.25.76-3.8 3.7.9 5.23L10 14.18l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L10 2.2z"/></svg>
+                <b id="starsPriceLabel">35</b>
+              </span>
+            </div>
+          </button>
+
+          <button type="button" class="visual-choice" id="chooseFreeFinaleBtn">
+            <img src="./media/thumb_free_door.jpg" alt="Отстоять квартиру с Серёгой">
+            <div class="visual-body">
+              <div class="visual-text">
+                <strong>Встать в дверях с Серёгой</strong>
+                <span>Короткая концовка · Удержать порог до приезда сына</span>
+              </div>
+              <span class="free-pill">0 ₽</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ШТОРКА ОПЛАТЫ VIP-ФИНАЛА (Telegram Stars + ЮKassa СБП + Тест) -->
+    <section class="overlay sheet-screen" id="paySheet" hidden>
+      <div class="sheet-card">
+        <div class="sheet-top">
+          <h3>Полный финал сезона (3 сцены)</h3>
+          <button type="button" class="close-btn" id="closeSheetBtn" aria-label="Закрыть">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+          </button>
+        </div>
+        <p>Сверка почерка с письмом «Сыну», крах аферы Марины и приезд Андрея с вахты с водой и двумя шлемами.</p>
+        <div class="choices-list">
+          <button type="button" class="btn-amber" id="payStarsRealBtn">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.35 4.76 5.25.76-3.8 3.7.9 5.23L10 14.18l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L10 2.2z"/></svg>
+            <span id="payStarsBtnText">Открыть за 35 Telegram Stars</span>
+          </button>
+          <button type="button" class="btn-secondary" id="payRubBtn" hidden>
+            <span id="payRubBtnText">Оплатить 59 ₽ по СБП / карте</span>
+          </button>
+          <button type="button" class="btn-secondary" id="payDemoTestBtn">
+            <span>Тестовый запуск VIP-финала (0 ₽)</span>
+          </button>
+        </div>
+        <p class="sheet-err" id="payError" hidden></p>
+      </div>
+    </section>
+
+    <!-- ЭКРАН ИТОГОВ СЕЗОНА И ЖИВОЙ СТАТИСТИКИ ЗРИТЕЛЕЙ -->
+    <section class="overlay end-screen" id="endScreen" hidden>
+      <div class="end-card">
+        <h2 id="endTitle">Семья снова вместе!</h2>
+        <p id="endSubtitle">Подделка Марины вскрыта, Андрей вернулся с вахты, а завтра они с Серёгой заведут красный «Урал».</p>
+
+        <div class="vote-box">
+          <div class="vote-head">
+            <span>Как спасали деда зрители</span>
+            <strong id="voteTotalLabel">449 голосов</strong>
+          </div>
+          <div class="vote-row">
+            <span>Рванули на «Урале»</span>
+            <b id="pctUral">71%</b>
+          </div>
+          <div class="vote-meter"><div id="barUral" style="width: 71%"></div></div>
+          <div class="vote-row is-muted">
+            <span>Вызвали участкового</span>
+            <b id="pctPolice">29%</b>
+          </div>
+        </div>
+
+        <div class="choices-list">
+          <button type="button" class="btn-amber" id="watchVipFromEndBtn" hidden>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2l2.35 4.76 5.25.76-3.8 3.7.9 5.23L10 14.18l-4.7 2.47.9-5.23-3.8-3.7 5.25-.76L10 2.2z"/></svg>
+            <span>Открыть полный финал с приездом Андрея (3 сцены)</span>
+          </button>
+          <button type="button" class="btn-amber" id="replayVipBtn" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <span>Пересмотреть VIP-финал</span>
+          </button>
+          <button type="button" class="btn-secondary" id="tryOtherBranchBtn">
+            <span id="tryOtherBranchText">Пройти вторую бесплатную ветку</span>
+          </button>
+          <button type="button" class="btn-secondary" id="shareTgBtn">
+            <span>Отправить серию в Telegram</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
