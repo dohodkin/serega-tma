@@ -595,8 +595,8 @@ body {
 
 /* КАРТА ВСЕХ 6 СЦЕНАРИЕВ */
 .hub-screen {
-  z-index: 24;
-  background: rgba(6, 7, 10, 0.92);
+  z-index: 35;
+  background: rgba(6, 7, 10, 0.94);
   backdrop-filter: blur(10px);
 }
 
@@ -782,7 +782,7 @@ body {
 
 /* Шторка оплаты */
 .sheet-screen {
-  z-index: 28;
+  z-index: 38;
   justify-content: flex-end;
   background: rgba(5, 6, 8, 0.8);
   backdrop-filter: blur(7px);
